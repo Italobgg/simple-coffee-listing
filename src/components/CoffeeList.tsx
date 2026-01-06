@@ -1,5 +1,6 @@
 import type { Coffee } from "../types/coffee";
 import { useCoffees } from "../hooks/useCoffees";
+import { CoffeeCard } from "./CoffeeCard";
 
 type Props = {
   onlyAvailable: boolean;
@@ -13,11 +14,7 @@ export function CoffeeList({ onlyAvailable }: Props) {
     : coffees;
 
   if (loading) {
-    return (
-      <div className="mt-10 text-white/70">
-        Carregando cafés...
-      </div>
-    );
+    return <div className="mt-10 text-white/70">Carregando cafés...</div>;
   }
 
   if (error) {
@@ -31,12 +28,7 @@ export function CoffeeList({ onlyAvailable }: Props) {
   return (
     <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {filtered.map((coffee) => (
-        <pre
-          key={coffee.id}
-          className="rounded-lg bg-white/5 p-4 text-xs text-white/80"
-        >
-          {JSON.stringify(coffee, null, 2)}
-        </pre>
+        <CoffeeCard key={coffee.id} coffee={coffee} />
       ))}
     </div>
   );
