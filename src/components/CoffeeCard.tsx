@@ -11,12 +11,12 @@ export function CoffeeCard({ coffee }: Props) {
   const hasVotes = typeof coffee.votes === "number";
 
   return (
-    <article className="text-white">
+    <article className="flex flex-col text-white">
       <div className="relative overflow-hidden rounded-2xl">
         <img
           src={coffee.image}
           alt={coffee.name}
-          className="h-40 w-full object-cover"
+          className="h-44 w-full rounded-2xl object-cover"
           loading="lazy"
         />
 
