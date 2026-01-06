@@ -1,4 +1,5 @@
 import type { Coffee } from "../types/coffee";
+import { StarFilledIcon, StarOutlineIcon } from "./icons";
 
 type Props = {
   coffee: Coffee;
@@ -37,17 +38,18 @@ export function CoffeeCard({ coffee }: Props) {
 
       <div className="mt-2 flex items-center justify-between">
         <div className="flex items-center gap-2 text-sm">
-          {/* estrela */}
-          <span aria-hidden="true">⭐</span>
+          {hasRating ? (
+            <StarFilledIcon className="h-5 w-5 text-[#F6C768]" />
+          ) : (
+            <StarOutlineIcon className="h-5 w-5 text-white/30" />
+          )}
 
           {hasRating ? (
             <>
-              <span className="font-semibold">{coffee.rating?.toFixed(1)}</span>
+              <span className="font-semibold">{coffee.rating!.toFixed(1)}</span>
               {hasVotes ? (
                 <span className="text-white/60">({coffee.votes} votes)</span>
-              ) : (
-                <span className="text-white/60">(no votes)</span>
-              )}
+              ) : null}
             </>
           ) : (
             <span className="text-white/60">No ratings</span>
@@ -55,9 +57,7 @@ export function CoffeeCard({ coffee }: Props) {
         </div>
 
         {!isAvailable && (
-          <span className="text-sm font-semibold text-[#ED735D]">
-            Sold Out
-          </span>
+          <span className="text-sm font-semibold text-[#ED735D]">Sold Out</span>
         )}
       </div>
     </article>
