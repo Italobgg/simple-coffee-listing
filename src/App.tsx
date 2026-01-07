@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CoffeeList } from "./components/CoffeeList";
+import bgCafe from "./assets/bg-cafe.jpg";
 
 type Filter = "all" | "available";
 
@@ -8,9 +9,18 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#111315] text-white">
-      <main className="mx-auto max-w-6xl px-4 py-10">
-        {/* Painel central */}
-        <section className="rounded-2xl bg-[#1B1D1F] px-6 py-10 sm:px-10">
+      <div className="relative z-0 h-56 w-full sm:h-72">
+        <img
+          src={bgCafe}
+          alt=""
+          className="h-full w-full object-cover"
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 bg-[#111315]/55" />
+      </div>
+
+      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-12">
+        <section className="-mt-16 rounded-2xl bg-[#1B1D1F] px-6 py-10 sm:-mt-20 sm:px-10">
           <header className="text-center">
             <h1 className="text-3xl font-semibold">Our Collection</h1>
 

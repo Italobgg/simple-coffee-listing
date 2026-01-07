@@ -3,8 +3,8 @@
 Implementação do desafio **Simple Coffee Listing** usando **Vite + React + TypeScript + Tailwind**.
 
 ## Preview
-- Demo: (coloque aqui depois do deploy)
-- Repositório: (link do GitHub)
+- Demo: https://devchallenges.io/challenge/simple-coffee-listing
+- Repositório: https://github.com/Italobgg/simple-coffee-listing
 
 ## Tech Stack
 - React
