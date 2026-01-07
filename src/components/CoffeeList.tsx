@@ -13,6 +13,14 @@ export function CoffeeList({ onlyAvailable }: Props) {
     ? coffees.filter((c) => c.available)
     : coffees;
 
+  if (!loading && !error && filtered.length === 0) {
+    return (
+      <div className="mt-10 rounded-xl bg-white/5 p-6 text-center text-white/70">
+        Nenhum café disponível no momento.
+      </div>
+    );
+  }
+
   if (loading) {
     return <div className="mt-10 text-white/70">Carregando cafés...</div>;
   }
